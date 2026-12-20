@@ -328,11 +328,12 @@ pub fn detect_stack_from_compose(
     path: absolute.clone(),
     source,
   })?;
-  let doc =
-    serde_norway::from_str::<serde_norway::Value>(&content).map_err(|source| Error::ComposeParse {
+  let doc = serde_norway::from_str::<serde_norway::Value>(&content).map_err(|source| {
+    Error::ComposeParse {
       path: absolute.clone(),
       source,
-    })?;
+    }
+  })?;
   let Some(services) = doc.get("services").and_then(|value| value.as_mapping()) else {
     return Err(Error::ComposeMissingServices { path: absolute });
   };

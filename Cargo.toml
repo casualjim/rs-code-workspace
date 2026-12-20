@@ -6,7 +6,6 @@ description = "Workspace root discovery, package detection, and path normalizati
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/casualjim/rs-code-workspace"
-homepage = "https://github.com/casualjim/rs-code-workspace"
 authors = ["Ivan Porto Carrero <ivan@flanders.co.nz>"]
 keywords = ["workspace", "monorepo", "discovery", "paths"]
 categories = ["development-tools", "filesystem"]
