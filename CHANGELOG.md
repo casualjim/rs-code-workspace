@@ -1,8 +1,18 @@
+## [0.2.1] - 2026-12-20
+
+### ⚙️ Miscellaneous Tasks
+
+- *(lint)* Fix linting errors
 ## [0.2.0] - 2026-10-30
 
 ### 🚀 Features
 
 - *(discovery)* [**breaking**] Detect jj repos, link worktrees, scan nested projects (#1)
+
+### ⚙️ Miscellaneous Tasks
+
+- Update changelog for v0.2.0 [ci skip]
+- Release code-workspace version 0.2.0
 ## [0.1.4] - 2026-09-09
 
 ### 🐛 Bug Fixes
