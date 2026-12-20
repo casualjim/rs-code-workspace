@@ -39,7 +39,7 @@ pub enum Error {
 
   /// A YAML parsing operation failed.
   #[error(transparent)]
-  Yaml(#[from] serde_yaml::Error),
+  Yaml(#[from] serde_norway::Error),
 
   /// A Docker Compose file could not be read during stack detection.
   #[error("failed to read Docker Compose file {path}")]
@@ -58,7 +58,7 @@ pub enum Error {
     path: PathBuf,
     /// Underlying YAML parser error.
     #[source]
-    source: serde_yaml::Error,
+    source: serde_norway::Error,
   },
 
   /// A Docker Compose file did not contain a services mapping.

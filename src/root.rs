@@ -224,7 +224,7 @@ fn has_pubspec_workspace(dir: &Path) -> bool {
   let Ok(content) = read_to_string(&pubspec) else {
     return false;
   };
-  let Ok(doc) = serde_yaml::from_str::<serde_yaml::Value>(&content) else {
+  let Ok(doc) = serde_norway::from_str::<serde_norway::Value>(&content) else {
     return false;
   };
   doc.get("workspace").is_some()

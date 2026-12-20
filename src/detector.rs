@@ -276,7 +276,7 @@ fn detect_node_workspace(dir: &Path) -> Result<Option<WorkspaceConfig>> {
   let pnpm_workspace = dir.join("pnpm-workspace.yaml");
   if pnpm_workspace.exists() {
     let content = read_to_string(&pnpm_workspace)?;
-    let doc = serde_yaml::from_str::<serde_yaml::Value>(&content)?;
+    let doc = serde_norway::from_str::<serde_norway::Value>(&content)?;
     if let Some(list) = doc.get("packages").and_then(|value| value.as_sequence()) {
       for entry in list {
         if let Some(pkg) = entry.as_str() {
@@ -995,7 +995,7 @@ fn detect_yaml_workspace(
     return Ok(None);
   }
   let content = read_to_string(&path)?;
-  let doc = serde_yaml::from_str::<serde_yaml::Value>(&content)?;
+  let doc = serde_norway::from_str::<serde_norway::Value>(&content)?;
   let mut packages = Vec::new();
   if let Some(list) = doc.get(key).and_then(|value| value.as_sequence()) {
     for entry in list {

@@ -329,7 +329,7 @@ pub fn detect_stack_from_compose(
     source,
   })?;
   let doc =
-    serde_yaml::from_str::<serde_yaml::Value>(&content).map_err(|source| Error::ComposeParse {
+    serde_norway::from_str::<serde_norway::Value>(&content).map_err(|source| Error::ComposeParse {
       path: absolute.clone(),
       source,
     })?;
